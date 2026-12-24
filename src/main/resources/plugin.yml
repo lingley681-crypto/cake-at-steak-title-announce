@@ -1,0 +1,13 @@
+name: CakeAtStake
+version: 1.0
+main: net.bfdia.cakeatstake.CakeAtStake
+api-version: '1.21'
+commands:
+  cakeatstake:
+    description: Announces Cake at Stake to everyone
+    permission: cakeatstake.use
+    permission-message: You can't use this.
+permissions:
+  cakeatstake.use:
+    description: Lets you run /cakeatstake
+    default: op
