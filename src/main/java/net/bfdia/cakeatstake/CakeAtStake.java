@@ -6,7 +6,7 @@ import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
-import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Firework;
@@ -31,7 +31,7 @@ public class CakeAtStake extends JavaPlugin {
                 Duration.ofSeconds(1));
 
         for (Player p : Bukkit.getOnlinePlayers()) {
-            p.playSound(p.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 1.0f);
+            p.playSound(p.getLocation(), "cakeatstake.theme", SoundCategory.MASTER, 1.0f, 1.0f);
             spawnFirework(p);
         }
 
