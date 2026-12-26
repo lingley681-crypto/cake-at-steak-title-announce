@@ -4,14 +4,10 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
-import org.bukkit.Color;
-import org.bukkit.FireworkEffect;
 import org.bukkit.SoundCategory;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -32,7 +28,6 @@ public class CakeAtStake extends JavaPlugin {
 
         for (Player p : Bukkit.getOnlinePlayers()) {
             p.playSound(p.getLocation(), "cakeatstake.theme", SoundCategory.MASTER, 1.0f, 1.0f);
-            spawnFirework(p);
         }
 
         new BukkitRunnable() {
@@ -65,18 +60,5 @@ public class CakeAtStake extends JavaPlugin {
             result = result.append(Component.text(String.valueOf(text.charAt(i)), TextColor.color(rgb)));
         }
         return result;
-    }
-
-    private void spawnFirework(Player p) {
-        Firework fw = p.getWorld().spawn(p.getLocation().add(0, 1, 0), Firework.class);
-        FireworkMeta meta = fw.getFireworkMeta();
-        meta.addEffect(FireworkEffect.builder()
-                .with(FireworkEffect.Type.BALL_LARGE)
-                .withColor(Color.RED, Color.YELLOW, Color.LIME, Color.AQUA, Color.FUCHSIA)
-                .withFade(Color.WHITE)
-                .flicker(true)
-                .build());
-        meta.setPower(1);
-        fw.setFireworkMeta(meta);
     }
 }
